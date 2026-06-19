@@ -88,6 +88,7 @@ class BlueprintSteps
             'github-plugin',
             'github-plugin-release',
             'github-theme',
+            'http-api-consumer',
             'import-friend-feeds',
             'import-theme-starter-content',
             'import-wordpress-com-export',

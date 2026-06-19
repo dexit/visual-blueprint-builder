@@ -10,7 +10,7 @@ import { dispatch, useSelect, useDispatch } from '@wordpress/data';
  * Internal dependencies
  */
 import { PLAYGROUND_BLUEPRINT_SCHEMA_URL, PLAYGROUND_BLUEPRINT_SCHEMA_URL_FETCH } from './constant';
-import { compileSteps } from './step-compiler';
+import { compileSteps, isCustomStep } from './step-compiler';
 
 /**
  * External dependencies
@@ -145,13 +145,22 @@ export const handleBlueprintData = async (jsonData, createNotice, updateBlueprin
         // Update deprecated fields in steps
         const updatedData = updateDeprecatedFields(jsonData);
 
-        // Validate updated JSON against schema
-        const isValid = await validateAgainstSchema(updatedData, createNotice);
-        if (!isValid) {
-            return;
+        // Round-trip support: step-library blueprints (custom steps in
+        // `{ step, vars }` form) map directly to the ported blocks. Native flat
+        // blueprints map to the native blocks. Both are imported as-is.
+        const workingData = updatedData;
+
+        // Native schema validation only applies to purely-native blueprints;
+        // step-library custom steps are not part of the native schema.
+        const containsCustomSteps = Array.isArray(workingData.steps) && workingData.steps.some(isCustomStep);
+        if (!containsCustomSteps) {
+            const isValid = await validateAgainstSchema(workingData, createNotice);
+            if (!isValid) {
+                return;
+            }
         }
 
-        const { meta, ...filteredData } = updatedData; // Exclude metadata
+        const { meta, ...filteredData } = workingData; // Exclude metadata
         const { steps } = filteredData;
 
         const { validBlocks, invalidSteps } = validateBlueprintSteps(steps);
