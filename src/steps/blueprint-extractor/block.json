@@ -1,0 +1,29 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/blueprint-extractor",
+	"version": "0.1.0",
+	"title": "Blueprint Extractor",
+	"category": "vbb-advanced",
+	"description": "Generate a new blueprint after modifying the WordPress.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "blueprintExtractor"
+		},
+		"vars": {
+			"type": "object",
+			"default": {}
+		}
+	},
+	"vbbFields": [],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

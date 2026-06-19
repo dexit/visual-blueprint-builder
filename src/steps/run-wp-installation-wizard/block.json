@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/run-wp-installation-wizard",
+	"version": "0.1.0",
+	"title": "Run Wp Installation Wizard",
+	"category": "vbb-advanced",
+	"description": "Installs WordPress.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "runWpInstallationWizard"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"options": ""
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "options",
+			"label": "Options",
+			"type": "text",
+			"help": "Installation options (adminUsername, adminPassword)",
+			"required": true
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

@@ -1,0 +1,47 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/write-files",
+	"version": "0.1.0",
+	"title": "Write Files",
+	"category": "vbb-advanced",
+	"description": "The path of the file to write to.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "writeFiles"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"writeToPath": "",
+				"filesTree": ""
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "writeToPath",
+			"label": "Write To Path",
+			"type": "text",
+			"help": "",
+			"required": true
+		},
+		{
+			"name": "filesTree",
+			"label": "Files Tree",
+			"type": "text",
+			"help": "The 'filesTree' defines the directory structure, supporting 'literal:directory' or",
+			"required": true
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/run-wp-cli-command",
+	"version": "0.1.0",
+	"title": "Run Wp Cli Command",
+	"category": "vbb-code",
+	"description": "Run a wp-cli command.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "runWpCliCommand"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"command": ""
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "command",
+			"label": "Command",
+			"type": "text",
+			"help": "The wp-cli command to run",
+			"required": true
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

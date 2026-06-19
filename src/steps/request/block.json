@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/request",
+	"version": "0.1.0",
+	"title": "Request",
+	"category": "vbb-wp-developer",
+	"description": "Request details (See.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "request"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"request": ""
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "request",
+			"label": "Request",
+			"type": "textarea",
+			"help": "Request details (See",
+			"required": true
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

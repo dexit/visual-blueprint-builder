@@ -1,0 +1,71 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/generate-products",
+	"version": "0.1.0",
+	"title": "Generate Products",
+	"category": "vbb-advanced",
+	"description": "Generate WooCommerce products and other data using the WC Smooth Generator plugin (automatically installs WooCommerce and the generator plugin)",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "generateProducts"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"count": "",
+				"orders": "",
+				"customers": "",
+				"coupons": "",
+				"categories": ""
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "count",
+			"label": "Count",
+			"type": "text",
+			"help": "Number of products to generate",
+			"required": false
+		},
+		{
+			"name": "orders",
+			"label": "Orders",
+			"type": "text",
+			"help": "Number of orders to generate (optional)",
+			"required": false
+		},
+		{
+			"name": "customers",
+			"label": "Customers",
+			"type": "text",
+			"help": "Number of customers to generate (optional)",
+			"required": false
+		},
+		{
+			"name": "coupons",
+			"label": "Coupons",
+			"type": "text",
+			"help": "Number of coupons to generate (optional)",
+			"required": false
+		},
+		{
+			"name": "categories",
+			"label": "Categories",
+			"type": "text",
+			"help": "Number of product categories to generate (optional)",
+			"required": false
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

@@ -1,0 +1,47 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/jetpack-offline-mode",
+	"version": "0.1.0",
+	"title": "Jetpack Offline Mode",
+	"category": "vbb-advanced",
+	"description": "Start Jetpack in Offline mode.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "jetpackOfflineMode"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"blocks": false,
+				"subscriptions": false
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "blocks",
+			"label": "Blocks",
+			"type": "toggle",
+			"help": "Activate the Jetpack Blocks module.",
+			"required": false
+		},
+		{
+			"name": "subscriptions",
+			"label": "Subscriptions",
+			"type": "toggle",
+			"help": "Activate the Jetpack Subscriptions module.",
+			"required": false
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

@@ -1,0 +1,79 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/add-product",
+	"version": "0.1.0",
+	"title": "Add Product",
+	"category": "vbb-content",
+	"description": "Add a WooCommerce product (will install WooCommerce if not present)",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "addProduct"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"title": "",
+				"description": "",
+				"price": "",
+				"salePrice": "",
+				"sku": "",
+				"status": ""
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "title",
+			"label": "Title",
+			"type": "text",
+			"help": "The title of the product",
+			"required": true
+		},
+		{
+			"name": "description",
+			"label": "Description",
+			"type": "textarea",
+			"help": "The description of the product",
+			"required": true
+		},
+		{
+			"name": "price",
+			"label": "Price",
+			"type": "text",
+			"help": "Regular price (without currency symbol)",
+			"required": false
+		},
+		{
+			"name": "salePrice",
+			"label": "Sale Price",
+			"type": "text",
+			"help": "Sale price (optional, must be less than regular price)",
+			"required": false
+		},
+		{
+			"name": "sku",
+			"label": "Sku",
+			"type": "text",
+			"help": "Product SKU/code (optional)",
+			"required": false
+		},
+		{
+			"name": "status",
+			"label": "Status",
+			"type": "text",
+			"help": "Product status",
+			"required": false
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

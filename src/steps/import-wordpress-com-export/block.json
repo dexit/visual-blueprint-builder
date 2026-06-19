@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/import-wordpress-com-export",
+	"version": "0.1.0",
+	"title": "Import Word Press Com Export",
+	"category": "vbb-import-export",
+	"description": "Import a WordPress.com export file (WXR in a ZIP)",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "importWordPressComExport"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"url": ""
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "url",
+			"label": "Url",
+			"type": "text",
+			"help": "URL of a WordPress.com export ZIP file",
+			"required": true
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

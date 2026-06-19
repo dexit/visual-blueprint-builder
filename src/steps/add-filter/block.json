@@ -1,0 +1,55 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/add-filter",
+	"version": "0.1.0",
+	"title": "Add Filter",
+	"category": "vbb-code",
+	"description": "Easily add a filtered value.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "addFilter"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"filter": "",
+				"code": "",
+				"priority": ""
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "filter",
+			"label": "Filter",
+			"type": "text",
+			"help": "Name of the filter",
+			"required": true
+		},
+		{
+			"name": "code",
+			"label": "Code",
+			"type": "textarea",
+			"help": "Code for the filter",
+			"required": true
+		},
+		{
+			"name": "priority",
+			"label": "Priority",
+			"type": "text",
+			"help": "Priority of the filter",
+			"required": false
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

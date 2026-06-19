@@ -1,0 +1,55 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/show-admin-notice",
+	"version": "0.1.0",
+	"title": "Show Admin Notice",
+	"category": "vbb-admin-debug",
+	"description": "Show an admin notice in the dashboard.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "showAdminNotice"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"text": "",
+				"type": "",
+				"dismissible": false
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "text",
+			"label": "Text",
+			"type": "textarea",
+			"help": "The notice to be displayed",
+			"required": true
+		},
+		{
+			"name": "type",
+			"label": "Type",
+			"type": "text",
+			"help": "The type of notice",
+			"required": false
+		},
+		{
+			"name": "dismissible",
+			"label": "Dismissible",
+			"type": "toggle",
+			"help": "Allow to dismiss",
+			"required": false
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

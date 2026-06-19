@@ -1,0 +1,47 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/set-site-option",
+	"version": "0.1.0",
+	"title": "Set Site Option",
+	"category": "vbb-users-settings",
+	"description": "Set a site option.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "setSiteOption"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"name": "",
+				"value": ""
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "name",
+			"label": "Name",
+			"type": "text",
+			"help": "Option name",
+			"required": false
+		},
+		{
+			"name": "value",
+			"label": "Value",
+			"type": "text",
+			"help": "Option value",
+			"required": false
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

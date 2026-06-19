@@ -1,0 +1,63 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/add-template",
+	"version": "0.1.0",
+	"title": "Add Template",
+	"category": "vbb-theme-dev",
+	"description": "Add a template (home, single, page, etc.) for a block theme.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "addTemplate"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"slug": "",
+				"theme": "",
+				"content": "",
+				"title": ""
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "slug",
+			"label": "Slug",
+			"type": "text",
+			"help": "The template slug (e.g., \"home\", \"single\", \"page\", \"archive\")",
+			"required": true
+		},
+		{
+			"name": "theme",
+			"label": "Theme",
+			"type": "text",
+			"help": "The theme slug (empty = current active theme)",
+			"required": false
+		},
+		{
+			"name": "content",
+			"label": "Content",
+			"type": "textarea",
+			"help": "The block markup content",
+			"required": true
+		},
+		{
+			"name": "title",
+			"label": "Title",
+			"type": "text",
+			"help": "Display title (defaults to slug)",
+			"required": false
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

@@ -1,0 +1,79 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/remove-dashboard-widgets",
+	"version": "0.1.0",
+	"title": "Remove Dashboard Widgets",
+	"category": "vbb-admin-debug",
+	"description": "Remove widgets from the wp-admin dashboard.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "removeDashboardWidgets"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"welcome": false,
+				"glance": false,
+				"events": false,
+				"quickpress": false,
+				"activity": false,
+				"sitehealth": false
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "welcome",
+			"label": "Welcome",
+			"type": "toggle",
+			"help": "Remove Welcome Panel",
+			"required": false
+		},
+		{
+			"name": "glance",
+			"label": "Glance",
+			"type": "toggle",
+			"help": "Remove At a Glance",
+			"required": false
+		},
+		{
+			"name": "events",
+			"label": "Events",
+			"type": "toggle",
+			"help": "Remove Upcoming Events",
+			"required": false
+		},
+		{
+			"name": "quickpress",
+			"label": "Quickpress",
+			"type": "toggle",
+			"help": "Remove Quick Draft",
+			"required": false
+		},
+		{
+			"name": "activity",
+			"label": "Activity",
+			"type": "toggle",
+			"help": "Remove Activity",
+			"required": false
+		},
+		{
+			"name": "sitehealth",
+			"label": "Sitehealth",
+			"type": "toggle",
+			"help": "Remove Site Health",
+			"required": false
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

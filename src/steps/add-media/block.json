@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/add-media",
+	"version": "0.1.0",
+	"title": "Add Media",
+	"category": "vbb-content",
+	"description": "Add files to the media library.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "addMedia"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"downloadUrl": ""
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "downloadUrl",
+			"label": "Download Url",
+			"type": "text",
+			"help": "Where to download the media from (can be a zip).",
+			"required": true
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

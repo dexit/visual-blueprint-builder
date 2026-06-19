@@ -1,0 +1,47 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/mu-plugin",
+	"version": "0.1.0",
+	"title": "Mu Plugin",
+	"category": "vbb-wp-developer",
+	"description": "Add code for a plugin.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "muPlugin"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"name": "",
+				"code": ""
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "name",
+			"label": "Name",
+			"type": "text",
+			"help": "Name for your mu-plugin file",
+			"required": false
+		},
+		{
+			"name": "code",
+			"label": "Code",
+			"type": "textarea",
+			"help": "Code for your mu-plugin",
+			"required": true
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

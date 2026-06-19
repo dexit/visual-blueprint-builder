@@ -1,0 +1,47 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/fake-http-response",
+	"version": "0.1.0",
+	"title": "Fake Http Response",
+	"category": "vbb-wp-developer",
+	"description": "Fake a wp_remote_request() response.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "fakeHttpResponse"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"url": "",
+				"response": ""
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "url",
+			"label": "Url",
+			"type": "text",
+			"help": "URL like https://wordpress.org/",
+			"required": true
+		},
+		{
+			"name": "response",
+			"label": "Response",
+			"type": "text",
+			"help": "The data to return",
+			"required": false
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

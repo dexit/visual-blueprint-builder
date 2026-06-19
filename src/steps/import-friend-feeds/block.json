@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/import-friend-feeds",
+	"version": "0.1.0",
+	"title": "Import Friend Feeds",
+	"category": "vbb-import-export",
+	"description": "Add subscriptions to the Friends plugin.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "importFriendFeeds"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"opml": ""
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "opml",
+			"label": "Opml",
+			"type": "text",
+			"help": "An OPML file, or a list of RSS feed URLs, one per line.",
+			"required": true
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

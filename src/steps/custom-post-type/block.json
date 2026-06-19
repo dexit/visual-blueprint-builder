@@ -1,0 +1,63 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/custom-post-type",
+	"version": "0.1.0",
+	"title": "Custom Post Type",
+	"category": "vbb-wp-developer",
+	"description": "Register a custom post type.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "customPostType"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"slug": "",
+				"name": "",
+				"supports": "",
+				"public": false
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "slug",
+			"label": "Slug",
+			"type": "text",
+			"help": "Post type key",
+			"required": true
+		},
+		{
+			"name": "name",
+			"label": "Name",
+			"type": "text",
+			"help": "The user visible label",
+			"required": true
+		},
+		{
+			"name": "supports",
+			"label": "Supports",
+			"type": "text",
+			"help": "Features this post type supports",
+			"required": false
+		},
+		{
+			"name": "public",
+			"label": "Public",
+			"type": "toggle",
+			"help": "Whether the post type is public",
+			"required": false
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

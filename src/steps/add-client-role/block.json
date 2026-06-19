@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/add-client-role",
+	"version": "0.1.0",
+	"title": "Add Client Role",
+	"category": "vbb-users-settings",
+	"description": "Adds a role for clients with additional capabilities than editors, but not quite admin.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "addClientRole"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"displayName": ""
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "displayName",
+			"label": "Display Name",
+			"type": "text",
+			"help": "Display name for the client role",
+			"required": true
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

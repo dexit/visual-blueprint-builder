@@ -1,0 +1,79 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/block-examples",
+	"version": "0.1.0",
+	"title": "Block Examples",
+	"category": "vbb-content",
+	"description": "Creates a post with all block examples from registered blocks",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "blockExamples"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"blockNamespace": "",
+				"postTitle": "",
+				"limit": "",
+				"postId": "",
+				"excludeCore": false,
+				"landingPage": false
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "blockNamespace",
+			"label": "Block Namespace",
+			"type": "text",
+			"help": "Limit to a specific plugin slug (leave empty for all plugins)",
+			"required": false
+		},
+		{
+			"name": "postTitle",
+			"label": "Post Title",
+			"type": "text",
+			"help": "Title of the post to create",
+			"required": false
+		},
+		{
+			"name": "limit",
+			"label": "Limit",
+			"type": "text",
+			"help": "Maximum number of blocks to include (leave empty for no limit)",
+			"required": false
+		},
+		{
+			"name": "postId",
+			"label": "Post Id",
+			"type": "text",
+			"help": "Post ID to use (defaults to 1000)",
+			"required": false
+		},
+		{
+			"name": "excludeCore",
+			"label": "Exclude Core",
+			"type": "toggle",
+			"help": "Exclude core WordPress blocks",
+			"required": false
+		},
+		{
+			"name": "landingPage",
+			"label": "Landing Page",
+			"type": "toggle",
+			"help": "Set landing page to the post editor",
+			"required": false
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

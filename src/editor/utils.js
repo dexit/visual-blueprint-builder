@@ -10,6 +10,7 @@ import { dispatch, useSelect, useDispatch } from '@wordpress/data';
  * Internal dependencies
  */
 import { PLAYGROUND_BLUEPRINT_SCHEMA_URL, PLAYGROUND_BLUEPRINT_SCHEMA_URL_FETCH } from './constant';
+import { compileSteps } from './step-compiler';
 
 /**
  * External dependencies
@@ -226,7 +227,8 @@ export const useBlueprintData = () => {
             return rest;
         });
 
-        schema.steps = blockAttributes;
+        // Expand ported step-library blocks and logic blocks into native steps.
+        schema.steps = compileSteps(blockAttributes);
 
         // Add constants as a defineWpConfigConsts step if they exist
         if (blueprint_config.constants && Object.keys(blueprint_config.constants).length > 0) {
