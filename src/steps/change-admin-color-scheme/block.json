@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/change-admin-color-scheme",
+	"version": "0.1.0",
+	"title": "Change Admin Color Scheme",
+	"category": "vbb-users-settings",
+	"description": "Useful to combine with a login step.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "changeAdminColorScheme"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"colorScheme": ""
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "colorScheme",
+			"label": "Color Scheme",
+			"type": "text",
+			"help": "Color scheme",
+			"required": true
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

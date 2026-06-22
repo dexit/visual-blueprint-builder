@@ -1,0 +1,63 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/site-health-import",
+	"version": "0.1.0",
+	"title": "Site Health Import",
+	"category": "vbb-import-export",
+	"description": "Import site configuration from WordPress Site Health info (Tools → Site Health → Info → Copy site info to clipboard).",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "siteHealthImport"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"siteHealth": "",
+				"installPlugins": false,
+				"installTheme": false,
+				"installLatest": false
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "siteHealth",
+			"label": "Site Health",
+			"type": "text",
+			"help": "Paste the Site Health info text here. Go to Tools → Site Health → Info tab, then click \"Copy site info to clipboard\".",
+			"required": true
+		},
+		{
+			"name": "installPlugins",
+			"label": "Install Plugins",
+			"type": "toggle",
+			"help": "Install the plugins listed in the Site Health info.",
+			"required": false
+		},
+		{
+			"name": "installTheme",
+			"label": "Install Theme",
+			"type": "toggle",
+			"help": "Install and activate the theme listed in the Site Health info.",
+			"required": false
+		},
+		{
+			"name": "installLatest",
+			"label": "Install Latest",
+			"type": "toggle",
+			"help": "Install the latest versions of plugins and theme instead of the exact versions from Site Health.",
+			"required": false
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

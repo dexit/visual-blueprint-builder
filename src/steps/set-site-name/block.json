@@ -1,0 +1,47 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/set-site-name",
+	"version": "0.1.0",
+	"title": "Set Site Name",
+	"category": "vbb-users-settings",
+	"description": "Set the site name and tagline.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "setSiteName"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"sitename": "",
+				"tagline": ""
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "sitename",
+			"label": "Sitename",
+			"type": "text",
+			"help": "Name of the site",
+			"required": true
+		},
+		{
+			"name": "tagline",
+			"label": "Tagline",
+			"type": "text",
+			"help": "What the site is about",
+			"required": true
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

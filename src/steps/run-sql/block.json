@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/run-sql",
+	"version": "0.1.0",
+	"title": "Run Sql",
+	"category": "vbb-wp-developer",
+	"description": "The step identifier.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "runSql"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"sql": ""
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "sql",
+			"label": "Sql",
+			"type": "textarea",
+			"help": "The SQL to run. Each non-empty line must contain a valid SQL query.",
+			"required": true
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

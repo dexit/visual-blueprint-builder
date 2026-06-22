@@ -1,0 +1,47 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/rename-default-category",
+	"version": "0.1.0",
+	"title": "Rename Default Category",
+	"category": "vbb-users-settings",
+	"description": "Change the default \"Uncategorized\".",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "renameDefaultCategory"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"categoryName": "",
+				"categorySlug": ""
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "categoryName",
+			"label": "Category Name",
+			"type": "text",
+			"help": "Change the default category name",
+			"required": true
+		},
+		{
+			"name": "categorySlug",
+			"label": "Category Slug",
+			"type": "text",
+			"help": "Change the default category slug",
+			"required": true
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

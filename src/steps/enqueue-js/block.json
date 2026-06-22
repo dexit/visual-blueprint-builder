@@ -1,0 +1,63 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/enqueue-js",
+	"version": "0.1.0",
+	"title": "Enqueue Js",
+	"category": "vbb-theme-dev",
+	"description": "Enqueue custom JavaScript on frontend and/or admin.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "enqueueJs"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"filename": "",
+				"js": "",
+				"frontend": false,
+				"wpAdmin": false
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "filename",
+			"label": "Filename",
+			"type": "text",
+			"help": "Filename for the JavaScript file (without .js extension)",
+			"required": false
+		},
+		{
+			"name": "js",
+			"label": "Js",
+			"type": "textarea",
+			"help": "JavaScript code to enqueue",
+			"required": true
+		},
+		{
+			"name": "frontend",
+			"label": "Frontend",
+			"type": "toggle",
+			"help": "Enqueue on frontend",
+			"required": false
+		},
+		{
+			"name": "wpAdmin",
+			"label": "Wp Admin",
+			"type": "toggle",
+			"help": "Enqueue in wp-admin",
+			"required": false
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

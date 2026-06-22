@@ -1,0 +1,71 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/debug",
+	"version": "0.1.0",
+	"title": "Debug",
+	"category": "vbb-admin-debug",
+	"description": "Configure WordPress debug settings and optionally install Query Monitor plugin.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "debug"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"wpDebug": false,
+				"wpDebugDisplay": false,
+				"wpDebugLog": false,
+				"scriptDebug": false,
+				"queryMonitor": false
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "wpDebug",
+			"label": "Wp Debug",
+			"type": "toggle",
+			"help": "Enable WordPress debug mode",
+			"required": false
+		},
+		{
+			"name": "wpDebugDisplay",
+			"label": "Wp Debug Display",
+			"type": "toggle",
+			"help": "Display errors in HTML output. Only applies when the above is enabled.",
+			"required": false
+		},
+		{
+			"name": "wpDebugLog",
+			"label": "Wp Debug Log",
+			"type": "toggle",
+			"help": "Write debug messages and PHP errors to wp-content/debug.log. Only applies when debug mode is enabled.",
+			"required": false
+		},
+		{
+			"name": "scriptDebug",
+			"label": "Script Debug",
+			"type": "toggle",
+			"help": "Use non-minified JavaScript and CSS files.",
+			"required": false
+		},
+		{
+			"name": "queryMonitor",
+			"label": "Query Monitor",
+			"type": "toggle",
+			"help": "Install Query Monitor plugin.",
+			"required": false
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

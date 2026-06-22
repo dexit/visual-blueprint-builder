@@ -1,0 +1,55 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/github-plugin-release",
+	"version": "0.1.0",
+	"title": "Github Plugin Release",
+	"category": "vbb-plugins-themes",
+	"description": "Install a specific plugin release from a Github repository.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "githubPluginRelease"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"repo": "",
+				"release": "",
+				"filename": ""
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "repo",
+			"label": "Repo",
+			"type": "text",
+			"help": "The plugin resides in this GitHub repository.",
+			"required": true
+		},
+		{
+			"name": "release",
+			"label": "Release",
+			"type": "text",
+			"help": "The release tag.",
+			"required": true
+		},
+		{
+			"name": "filename",
+			"label": "Filename",
+			"type": "text",
+			"help": "Which filename to use.",
+			"required": true
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

@@ -1,0 +1,79 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/do-action",
+	"version": "0.1.0",
+	"title": "Do Action",
+	"category": "vbb-code",
+	"description": "Execute a custom action.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "doAction"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"action": "",
+				"parameter1": "",
+				"parameter2": "",
+				"parameter3": "",
+				"parameter4": "",
+				"parameter5": ""
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "action",
+			"label": "Action",
+			"type": "text",
+			"help": "Execute a custom action.",
+			"required": true
+		},
+		{
+			"name": "parameter1",
+			"label": "Parameter1",
+			"type": "text",
+			"help": "First parameter for the action.",
+			"required": false
+		},
+		{
+			"name": "parameter2",
+			"label": "Parameter2",
+			"type": "text",
+			"help": "Second parameter for the action.",
+			"required": false
+		},
+		{
+			"name": "parameter3",
+			"label": "Parameter3",
+			"type": "text",
+			"help": "Third parameter for the action.",
+			"required": false
+		},
+		{
+			"name": "parameter4",
+			"label": "Parameter4",
+			"type": "text",
+			"help": "Fourth parameter for the action.",
+			"required": false
+		},
+		{
+			"name": "parameter5",
+			"label": "Parameter5",
+			"type": "text",
+			"help": "Fifth parameter for the action.",
+			"required": false
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

@@ -1,0 +1,55 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/add-page",
+	"version": "0.1.0",
+	"title": "Add Page",
+	"category": "vbb-content",
+	"description": "Add a page with title and content.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "addPage"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"title": "",
+				"content": "",
+				"homepage": false
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "title",
+			"label": "Title",
+			"type": "text",
+			"help": "The title of the page",
+			"required": true
+		},
+		{
+			"name": "content",
+			"label": "Content",
+			"type": "textarea",
+			"help": "The HTML content of the page",
+			"required": true
+		},
+		{
+			"name": "homepage",
+			"label": "Homepage",
+			"type": "toggle",
+			"help": "Set it as the Homepage",
+			"required": false
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

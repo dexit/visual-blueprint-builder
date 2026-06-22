@@ -1,0 +1,63 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/enqueue-css",
+	"version": "0.1.0",
+	"title": "Enqueue Css",
+	"category": "vbb-theme-dev",
+	"description": "Enqueue custom CSS on frontend and/or admin.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "enqueueCss"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"filename": "",
+				"css": "",
+				"frontend": false,
+				"wpAdmin": false
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "filename",
+			"label": "Filename",
+			"type": "text",
+			"help": "Filename for the CSS file (without .css extension)",
+			"required": false
+		},
+		{
+			"name": "css",
+			"label": "Css",
+			"type": "textarea",
+			"help": "CSS code to enqueue",
+			"required": true
+		},
+		{
+			"name": "frontend",
+			"label": "Frontend",
+			"type": "toggle",
+			"help": "Enqueue on frontend",
+			"required": false
+		},
+		{
+			"name": "wpAdmin",
+			"label": "Wp Admin",
+			"type": "toggle",
+			"help": "Enqueue in wp-admin",
+			"required": false
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/logic-if",
+	"version": "0.1.0",
+	"title": "If / Else (Conditional)",
+	"category": "vbb-logic-flow",
+	"description": "Conditional branch. Evaluates a condition variable (query param, GET/POST/REQUEST, server var, constant or PHP expression) and runs the matching PHP branch.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "logicIf"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"source": "GET",
+				"key": "",
+				"operator": "isset",
+				"value": "",
+				"thenCode": "<?php require_once 'wordpress/wp-load.php';\n// runs when the condition is true",
+				"elseCode": ""
+			}
+		}
+	},
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

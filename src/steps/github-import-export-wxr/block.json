@@ -1,0 +1,63 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/github-import-export-wxr",
+	"version": "0.1.0",
+	"title": "Github Import Export Wxr",
+	"category": "vbb-import-export",
+	"description": "Provide useful additional info.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "githubImportExportWxr"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"repo": "",
+				"branch": "",
+				"filename": "",
+				"targetUrl": ""
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "repo",
+			"label": "Repo",
+			"type": "text",
+			"help": "The WXR file resides in this GitHub repository.",
+			"required": true
+		},
+		{
+			"name": "branch",
+			"label": "Branch",
+			"type": "text",
+			"help": "Which branch to use.",
+			"required": false
+		},
+		{
+			"name": "filename",
+			"label": "Filename",
+			"type": "text",
+			"help": "Which filename and path to use.",
+			"required": true
+		},
+		{
+			"name": "targetUrl",
+			"label": "Target Url",
+			"type": "text",
+			"help": "Rewrite the exported paths to this destination URL.",
+			"required": false
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

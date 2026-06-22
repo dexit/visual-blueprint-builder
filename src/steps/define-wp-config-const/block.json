@@ -1,0 +1,47 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/define-wp-config-const",
+	"version": "0.1.0",
+	"title": "Define Wp Config Const",
+	"category": "vbb-users-settings",
+	"description": "Define a wp-config PHP constant.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "defineWpConfigConst"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"name": "",
+				"value": ""
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "name",
+			"label": "Name",
+			"type": "text",
+			"help": "Constant name",
+			"required": true
+		},
+		{
+			"name": "value",
+			"label": "Value",
+			"type": "text",
+			"help": "Constant value",
+			"required": true
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

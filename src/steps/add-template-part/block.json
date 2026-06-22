@@ -1,0 +1,71 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/add-template-part",
+	"version": "0.1.0",
+	"title": "Add Template Part",
+	"category": "vbb-theme-dev",
+	"description": "Add a template part (header, footer, etc.) for a block theme.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "addTemplatePart"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"slug": "",
+				"theme": "",
+				"content": "",
+				"area": "",
+				"title": ""
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "slug",
+			"label": "Slug",
+			"type": "text",
+			"help": "The template part slug (e.g., \"header\", \"footer\", \"sidebar\")",
+			"required": true
+		},
+		{
+			"name": "theme",
+			"label": "Theme",
+			"type": "text",
+			"help": "The theme slug (empty = current active theme)",
+			"required": false
+		},
+		{
+			"name": "content",
+			"label": "Content",
+			"type": "textarea",
+			"help": "The block markup content",
+			"required": true
+		},
+		{
+			"name": "area",
+			"label": "Area",
+			"type": "text",
+			"help": "The template part area",
+			"required": false
+		},
+		{
+			"name": "title",
+			"label": "Title",
+			"type": "text",
+			"help": "Display title (defaults to slug)",
+			"required": false
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

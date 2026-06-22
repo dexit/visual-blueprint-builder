@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/set-language",
+	"version": "0.1.0",
+	"title": "Set Language",
+	"category": "vbb-users-settings",
+	"description": "Set the WordPress site language.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "setLanguage"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"language": ""
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "language",
+			"label": "Language",
+			"type": "text",
+			"help": "A valid WordPress language slug",
+			"required": true
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

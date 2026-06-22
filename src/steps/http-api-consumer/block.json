@@ -1,0 +1,44 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/http-api-consumer",
+	"version": "0.1.0",
+	"title": "HTTP API Consumer (Scaffold)",
+	"category": "vbb-wp-developer",
+	"description": "Scaffolds a WordPress plugin that consumes an external HTTP API (GET/POST with query params, headers and auth), transforms the response and ingests items into a custom post type, optionally on a cron schedule.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "httpApiConsumer"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"pluginName": "api-importer",
+				"className": "Api_Importer",
+				"endpoint": "https://api.example.com/items",
+				"method": "GET",
+				"queryParams": "",
+				"headers": "",
+				"authHeader": "",
+				"bodyTemplate": "",
+				"itemsPath": "",
+				"postType": "imported_item",
+				"createPostType": true,
+				"titleField": "title",
+				"contentField": "content",
+				"metaFields": "",
+				"schedule": "none",
+				"runOnInit": true
+			}
+		}
+	},
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

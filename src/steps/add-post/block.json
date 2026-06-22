@@ -1,0 +1,103 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/add-post",
+	"version": "0.1.0",
+	"title": "Add Post",
+	"category": "vbb-content",
+	"description": "Add a post with title, content, type, status, and date.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "addPost"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"title": "",
+				"content": "",
+				"date": "",
+				"type": "",
+				"status": "",
+				"postId": "",
+				"landingPage": false,
+				"frontendLandingPage": false,
+				"registerPostType": ""
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "title",
+			"label": "Title",
+			"type": "text",
+			"help": "The title of the post",
+			"required": true
+		},
+		{
+			"name": "content",
+			"label": "Content",
+			"type": "textarea",
+			"help": "The HTML content of the post",
+			"required": true
+		},
+		{
+			"name": "date",
+			"label": "Date",
+			"type": "text",
+			"help": "The date of the post (optional)",
+			"required": false
+		},
+		{
+			"name": "type",
+			"label": "Type",
+			"type": "text",
+			"help": "The post type",
+			"required": false
+		},
+		{
+			"name": "status",
+			"label": "Status",
+			"type": "text",
+			"help": "The post status",
+			"required": false
+		},
+		{
+			"name": "postId",
+			"label": "Post Id",
+			"type": "text",
+			"help": "Post ID to use (optional)",
+			"required": false
+		},
+		{
+			"name": "landingPage",
+			"label": "Landing Page",
+			"type": "toggle",
+			"help": "Set landing page to the post editor (requires postId)",
+			"required": false
+		},
+		{
+			"name": "frontendLandingPage",
+			"label": "Frontend Landing Page",
+			"type": "toggle",
+			"help": "Set landing page to the post on the frontend (requires postId)",
+			"required": false
+		},
+		{
+			"name": "registerPostType",
+			"label": "Register Post Type",
+			"type": "text",
+			"help": "Register custom post type if needed",
+			"required": false
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

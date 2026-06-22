@@ -1,0 +1,29 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/install-ph-editor",
+	"version": "0.1.0",
+	"title": "Install Ph Editor",
+	"category": "vbb-admin-debug",
+	"description": "Install phEditor. Password: admin",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "installPhEditor"
+		},
+		"vars": {
+			"type": "object",
+			"default": {}
+		}
+	},
+	"vbbFields": [],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

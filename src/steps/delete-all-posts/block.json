@@ -1,0 +1,29 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/delete-all-posts",
+	"version": "0.1.0",
+	"title": "Delete All Posts",
+	"category": "vbb-content",
+	"description": "Delete all posts, pages, attachments, revisions and menu items.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "deleteAllPosts"
+		},
+		"vars": {
+			"type": "object",
+			"default": {}
+		}
+	},
+	"vbbFields": [],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

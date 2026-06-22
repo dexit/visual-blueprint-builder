@@ -1,0 +1,29 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/dont-login",
+	"version": "0.1.0",
+	"title": "Dont Login",
+	"category": "vbb-users-settings",
+	"description": "Prevent automatic login (Playground logs in as admin by default).",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "dontLogin"
+		},
+		"vars": {
+			"type": "object",
+			"default": {}
+		}
+	},
+	"vbbFields": [],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

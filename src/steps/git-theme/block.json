@@ -1,0 +1,55 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/git-theme",
+	"version": "0.1.0",
+	"title": "Git Theme",
+	"category": "vbb-plugins-themes",
+	"description": "Install a theme from a Git repository (GitHub, GitLab, Bitbucket, Codeberg, etc.).",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "gitTheme"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"url": "",
+				"prs": false,
+				"themeSlug": ""
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "url",
+			"label": "Url",
+			"type": "text",
+			"help": "Git URL of the theme (supports GitHub, GitLab, Bitbucket, Codeberg, and other git hosts).",
+			"required": true
+		},
+		{
+			"name": "prs",
+			"label": "Prs",
+			"type": "toggle",
+			"help": "Add support for submitting Pull Requests (GitHub only).",
+			"required": false
+		},
+		{
+			"name": "themeSlug",
+			"label": "Theme Slug",
+			"type": "text",
+			"help": "Theme slug (folder name in wp-content/themes).",
+			"required": false
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}

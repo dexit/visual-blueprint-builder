@@ -1,0 +1,79 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "playground-step/create-user",
+	"version": "0.1.0",
+	"title": "Create User",
+	"category": "vbb-users-settings",
+	"description": "Create a new user.",
+	"example": {},
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"reusable": false,
+		"lock": false
+	},
+	"attributes": {
+		"step": {
+			"type": "string",
+			"default": "createUser"
+		},
+		"vars": {
+			"type": "object",
+			"default": {
+				"username": "",
+				"password": "",
+				"role": "",
+				"display_name": "",
+				"email": "",
+				"login": false
+			}
+		}
+	},
+	"vbbFields": [
+		{
+			"name": "username",
+			"label": "Username",
+			"type": "text",
+			"help": "Username",
+			"required": true
+		},
+		{
+			"name": "password",
+			"label": "Password",
+			"type": "text",
+			"help": "Password",
+			"required": true
+		},
+		{
+			"name": "role",
+			"label": "Role",
+			"type": "text",
+			"help": "Role",
+			"required": true
+		},
+		{
+			"name": "display_name",
+			"label": "Display_name",
+			"type": "text",
+			"help": "Display Name",
+			"required": false
+		},
+		{
+			"name": "email",
+			"label": "Email",
+			"type": "text",
+			"help": "E-Mail",
+			"required": false
+		},
+		{
+			"name": "login",
+			"label": "Login",
+			"type": "toggle",
+			"help": "Immediately log the user in",
+			"required": false
+		}
+	],
+	"textdomain": "wp-playground-blueprint-editor",
+	"editorScript": "file:./index.js"
+}
